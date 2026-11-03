@@ -27,10 +27,9 @@ class ActorReader extends AbstractActor<String> implements Input {
 
             if (message == null) {
                 return Result.failure("Timeout");
+            } else {
+                return Result.success(Tuple.tuple(message, this));
             }
-
-            return Result.success(Tuple.tuple(message, this));
-
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             return Result.failure(e);
