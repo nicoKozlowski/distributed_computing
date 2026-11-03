@@ -22,18 +22,13 @@ class ActorReader extends AbstractActor<String> implements Input {
 
     @Override
     public Result<Tuple<String, Input>> readLine() {
-        try {
-            String message = messages.poll(timeout, TimeUnit.MILLISECONDS);
-
-            if (message == null) {
-                return Result.failure("Timeout");
-            } else {
-                return Result.success(Tuple.tuple(message, this));
-            }
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            return Result.failure(e);
-        }
+        return Result.of(
+                () -> Tuple.tuple(
+                        messages.poll(timeout, TimeUnit.MILLISECONDS),
+                        this
+                ),
+                "Timeout"
+        );
     }
 
     @Override
