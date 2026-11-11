@@ -12,7 +12,7 @@ public  class Input2OutputTest {
     @ParameterizedTest
     @CsvSource({"'Hallo1\nHallo2'",
             "'HalloHallo\njaja'"})
-    
+
     public void fromRunnableTest(String s) {
 
 
